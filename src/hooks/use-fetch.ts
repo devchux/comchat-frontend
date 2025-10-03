@@ -56,7 +56,7 @@ export const useFetch = <T>(
       onSuccess?.(query.data);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query.data, query.isLoading, query.isSuccess]);
+  }, [query.isLoading, query.isSuccess]);
 
   useEffect(() => {
     if (query.isError && !query.isLoading) {
@@ -74,7 +74,7 @@ export const useFetch = <T>(
       onError?.(query.error);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query.data, query.isLoading, query.isError]);
+  }, [query.isLoading, query.isError]);
 
   return { ...query };
 };

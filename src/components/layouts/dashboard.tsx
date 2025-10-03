@@ -1,10 +1,11 @@
-import { cn } from "@/lib/utils";
+import { cn, nameAcronym } from "@/lib/utils";
 import Link from "next/link";
 import React, { FC, ReactNode, useContext } from "react";
-import { FaMessage, FaMoon, FaSun } from "react-icons/fa6";
+import { FaMessage, FaMoon, FaSun, FaUserGroup } from "react-icons/fa6";
 import { GiHamburgerMenu, GiPublicSpeaker } from "react-icons/gi";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { DashboardContext } from "@/contexts/dashboard";
+import { useStore } from "@/stores";
 
 const NAV_LINKS: Array<{ title: string; link: string; icon: ReactNode }> = [
   {
@@ -14,12 +15,18 @@ const NAV_LINKS: Array<{ title: string; link: string; icon: ReactNode }> = [
   },
   {
     icon: <FaMessage />,
-    title: "Forum",
+    title: "Chat",
     link: "/chat",
+  },
+  {
+    icon: <FaUserGroup />,
+    title: "Users",
+    link: "/users",
   },
 ];
 
 const DashboardLayout: FC<{ children: ReactNode }> = ({ children }) => {
+  const { auth } = useStore()
   const { darkMode, openNav, isActive, toggleNav, toggleMode } =
     useContext(DashboardContext);
 
@@ -32,7 +39,7 @@ const DashboardLayout: FC<{ children: ReactNode }> = ({ children }) => {
               <GiHamburgerMenu className="w-5 h-5" />
             </button>
             <Link href="/" className="text-2xl font-bold">
-              Oneclick
+              1click
             </Link>
           </div>
           <div className="flex items-center gap-3">
@@ -44,8 +51,8 @@ const DashboardLayout: FC<{ children: ReactNode }> = ({ children }) => {
               )}
             </button>
             <Avatar className="cursor-pointer">
-              <AvatarImage src="/favicon.ico" />
-              <AvatarFallback>CE</AvatarFallback>
+              <AvatarImage src={auth.details?.avatar} />
+              <AvatarFallback>{nameAcronym(auth.details?.firstName ?? '', auth.details?.lastName ?? '')}</AvatarFallback>
             </Avatar>
           </div>
         </nav>
@@ -72,7 +79,7 @@ const DashboardLayout: FC<{ children: ReactNode }> = ({ children }) => {
             ))}
           </div>
         </section>
-        <section className="w-full h-full border-x border-x-slate-600">
+        <section className="w-full h-full max-w-[calc(100%_-_18em)] border-x border-x-slate-600 overflow-auto">
           {children}
         </section>
       </div>

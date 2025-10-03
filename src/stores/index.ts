@@ -14,7 +14,7 @@ export const useStore = create<Store>()(
       },
     }),
     {
-      name: "leadway_voc",
+      name: "one-click",
       storage: {
         getItem: getLS,
         setItem: setLS,
